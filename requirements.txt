@@ -79,7 +79,11 @@ langchain-core=1.2.7=pypi_0
 langchain-openai=1.1.7=pypi_0
 langchain-qdrant=1.1.0=pypi_0
 langchain-text-splitters=1.1.0=pypi_0
-langsmith=0.6.5=pypi_0
+langgraph=1.0.7=pypi_0
+langgraph-checkpoint=4.0.0=pypi_0
+langgraph-prebuilt=1.0.7=pypi_0
+langgraph-sdk=0.3.3=pypi_0
+langsmith=0.6.6=pypi_0
 libcxx=20.1.8=hd7fd590_1
 libedit=3.1.20250104=pl5321hafb1f1b_0
 libffi=3.4.4=hca03da5_1
@@ -102,7 +106,8 @@ numpy=2.4.1=pypi_0
 ollama=0.6.1=pypi_0
 openai=2.14.0=pypi_0
 openssl=3.6.0=h5503f6c_0
-orjson=3.11.5=pypi_0
+orjson=3.11.6=pypi_0
+ormsgpack=1.12.2=pypi_0
 packaging=25.0=pyh29332c3_1
 pandas=2.3.3=pypi_0
 pandas-datareader=0.10.0=pypi_0
@@ -189,6 +194,7 @@ watchfiles=1.1.1=pypi_0
 wcwidth=0.2.14=pyhd8ed1ab_0
 websockets=15.0.1=pypi_0
 wheel=0.45.1=py311hca03da5_0
+xxhash=3.6.0=pypi_0
 xz=5.6.4=h80987f9_1
 yarl=1.22.0=pypi_0
 zeromq=4.3.5=h888dc83_9
