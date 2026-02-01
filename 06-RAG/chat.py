@@ -18,7 +18,7 @@ user_query = input("Ask something: ")
 # Relevant chunks from the vector db
 search_result = vector_db.similarity_search(query=user_query)
 
-print(search_result)
+#print(search_result)
 
 context = "\n\n\n".join([f"Page Content: {result.page_content}\n" for result in search_result])
 

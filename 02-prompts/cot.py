@@ -48,28 +48,30 @@ message_history = [
     {"role":"system", "content": SYSTEM_PROMPT},
 ]
 
-user_query = input("→ ")
+user_query = input("Enter your prompt (\"end\" to exit)👉 ")
 message_history.append({"role": "user", "content": user_query})
-
-while True:
-    response = client.chat.completions.create(
-        model="gpt-4o",
-        response_format={"type": "json_object"},
-        messages=message_history
-    )
-    raw_result = (response.choices[0].message.content)
-    message_history.append({"role": "user", "content": raw_result})
-    parsed_result = json.loads(raw_result)
-    
-    if parsed_result.get("step") == "START":
-        print("🔥Starting here: ", parsed_result.get("content"))
-        continue
-    elif parsed_result.get("step") == "PLAN":
-        print("🧠Planning: ", parsed_result.get("content"))
-        continue
-    else:
-        print("😀Result: ", parsed_result.get("content"))
-        break
+while user_query != "end":
+    while True:
+        response = client.chat.completions.create(
+            model="gpt-4o",
+            response_format={"type": "json_object"},
+            messages=message_history
+        )
+        raw_result = (response.choices[0].message.content)
+        message_history.append({"role": "user", "content": raw_result})
+        parsed_result = json.loads(raw_result)
+        
+        if parsed_result.get("step") == "START":
+            print("🔥Starting here: ", parsed_result.get("content"))
+            continue
+        elif parsed_result.get("step") == "PLAN":
+            print("🧠Planning: ", parsed_result.get("content"))
+            continue
+        else:
+            print("😀Result: ", parsed_result.get("content"))
+            break
+    user_query = input("Enter your prompt (\"end\" to exit)👉 ")
+    message_history.append({"role": "user", "content": user_query})
 
 
 response = client.chat.completions.create(
